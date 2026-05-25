@@ -1,0 +1,67 @@
+﻿<Page x:Class="OOOShoses.Pages.ClientPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+            xmlns:local="clr-namespace:OOOShoses.Pages" xmlns:local1="clr-namespace:OOOShoses.Codes"
+      mc:Ignorable="d" 
+      d:DesignHeight="820" d:DesignWidth="1120"
+      Title="Страница Клиента">
+    <Page.Resources>
+        <local1:CategoryConverter x:Key="CategoryConverter"/>
+        <local1:ManufacturerConverter x:Key="ManufacturerConverter"/>
+        <local1:SupplierConverter x:Key="SupplierConverter"/>
+        <local1:ImageConverter x:Key="ImageConverter"/>
+        <local1:DiscountConverter x:Key="DiscountConverter"/>
+        <local1:HightDiscountConverter x:Key="HightDiscountConverter"/>
+        <local1:NoProductConverter x:Key="NoProductConverter"/>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="47*"/>
+            <RowDefinition Height="363*"/>
+        </Grid.RowDefinitions>
+        <Label Content="Страница клиента" Grid.Row="0" Style ="{StaticResource MainLbl}" FontSize="22" Margin="0,10,758,0" VerticalAlignment="Top" Width="309" Height="37" HorizontalAlignment="Right"/>
+        <ScrollViewer Grid.Row="1">
+            <ListBox x:Name="LbProducts">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Background="{Binding Quantity, Converter={StaticResource NoProductConverter}}" Width="1000">
+                            <StackPanel Orientation="Horizontal" Background="{Binding Discount, Converter={StaticResource HightDiscountConverter}}" Width="1000">
+                                <Image Source="{Binding Photo, Converter={StaticResource ImageConverter}}" Width="240" VerticalAlignment="Center" Margin="10"/>
+                                <StackPanel Orientation="Vertical">
+                                    <StackPanel Orientation="Horizontal" Width="600">
+                                        <TextBlock Text="{Binding CategoryId,Converter={StaticResource CategoryConverter}}" Style="{StaticResource MainTextBlk}" FontWeight="Bold"/>
+                                        <TextBlock Text=" | " Style="{StaticResource MainTextBlk}"/>
+                                        <TextBlock Text="{Binding Title}" Style="{StaticResource MainTextBlk}" FontWeight="Bold"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding C_Description, StringFormat='Описание товара: {0}'}" Style="{StaticResource MainTextBlk}"/>
+                                    <TextBlock Text="{Binding ManufacturerId, Converter={StaticResource ManufacturerConverter}, StringFormat='Производитель: {0}'}" Style="{StaticResource MainTextBlk}"/>
+                                    <TextBlock Text="{Binding SupplierId, Converter={StaticResource SupplierConverter}, StringFormat='Поставщик: {0}'}" Style="{StaticResource MainTextBlk}"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Цена: " Style="{StaticResource MainTextBlk}"/>
+                                        <TextBlock Text="{Binding Price, StringFormat=' {0:N} руб.'}" 
+                                                   Style="{StaticResource MainTextBlk}"
+                                                   Visibility="{Binding Discount, Converter={StaticResource DiscountConverter}}"
+                                                   TextDecorations="Strikethrough" 
+                                                   Foreground="Red"/>
+                                        <TextBlock Text=" | " Style="{StaticResource MainTextBlk}"/>
+                                        <TextBlock Text="{Binding DiscountPrice, StringFormat=' {0:N} руб.'}" Style="{StaticResource MainTextBlk}"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Units_, StringFormat='Единицы измерения: {0}'}" Style="{StaticResource MainTextBlk}"/>
+                                    <TextBlock Text="{Binding Quantity, StringFormat='Количество на складе: {0}'}" Style="{StaticResource MainTextBlk}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                    <TextBlock Text="Действующая" Style="{StaticResource MainTextBlk}" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Discount, StringFormat='скидка {0}%'}" Style="{StaticResource MainTextBlk}" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </ScrollViewer>
+
+    </Grid>
+</Page>

@@ -1,0 +1,68 @@
+﻿<Page x:Class="OOOShoses.Pages.EditProduct"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:OOOShoses.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="800" d:DesignWidth="800"
+      Title="Редактирование товара">
+
+    <Grid>
+        <StackPanel Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Label Content="Редактирование товара" Style="{StaticResource MainLbl}"/>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="ID товара" Style="{StaticResource MainLbl}"/>
+                <Label x:Name="LblProduct" Style="{StaticResource MainLbl}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Артикул" Style="{StaticResource MainLbl}"/>
+                <TextBox x:Name="TbArticle" Style="{StaticResource MainTxt}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Наименование" Style="{StaticResource MainLbl}"/>
+                <TextBox x:Name="TbTitle" Style="{StaticResource MainTxt}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Ед.изм" Style="{StaticResource MainLbl}"/>
+                <TextBox x:Name="TbUntils" Style="{StaticResource MainTxt}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Цена" Style="{StaticResource MainLbl}"/>
+                <TextBox x:Name="TbPrice" Style="{StaticResource MainTxt}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Поставщик" Style="{StaticResource MainLbl}"/>
+                <ComboBox x:Name="CmbxSupplier" Style="{StaticResource MainCmbx}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Производитель" Style="{StaticResource MainLbl}"/>
+                <ComboBox x:Name="CmbxManufacturer" Style="{StaticResource MainCmbx}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Категория" Style="{StaticResource MainLbl}"/>
+                <ComboBox x:Name="CmbxCategory" Style="{StaticResource MainCmbx}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Скидка" Style="{StaticResource MainLbl}"/>
+                <TextBox x:Name="TbDiscount" Style="{StaticResource MainTxt}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Количество" Style="{StaticResource MainLbl}"/>
+                <TextBox x:Name="TbQuantity" Style="{StaticResource MainTxt}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Описание" Style="{StaticResource MainLbl}"/>
+                <TextBox x:Name="TbDescription" Style="{StaticResource MainTxt}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Фото" Style="{StaticResource MainLbl}"/>
+                <Border BorderBrush="Black" BorderThickness="1">
+                    <Image x:Name="MainImage" Width="120" Height="80"/>
+                    </Border>
+                    <Button x:Name="BtnImageAdd" Click="BtnImageAdd_Click" Content="+" Background="#7FFF00" Width="50" Style="{StaticResource MainBtn}"/>
+            </StackPanel>
+            <Button Name="BtnEdit" Click="BtnEdit_Click" Content="Изменить товар" Style="{StaticResource MainBtn}"/>
+        </StackPanel>
+    </Grid>
+</Page>
